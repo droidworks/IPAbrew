@@ -1,6 +1,6 @@
 # Audio to IPA Phonemes Converter
 
-A powerful Python tool that converts audio files to International Phonetic Alphabet (IPA) phonemes while identifying different speakers. This tool combines speaker diarization, speech recognition, and phonetic transcription to provide detailed phonetic analysis of multi-speaker audio content.
+A brewy Python tool that converts audio files to International Phonetic Alphabet (IPA) phonemes while identifying different speakers. This tool combines speaker diarization, speech recognition, and phonetic transcription to provide detailed phonetic analysis of multi-speaker audio content. This tool was borne from a need to perform linguistic analysis of English spoken as ESL or native, across diverse age ranges.
 
 ## Features
 
