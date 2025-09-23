@@ -192,18 +192,28 @@ class AudioToIPAConverter:
         Convert audio segment to text using speech recognition.
         
         Args:
-            audio_segment: Audio data as numpy array
+            audio_segment: Audio data as numpy array (float32, range [-1, 1])
             sample_rate: Sample rate of audio
             
         Returns:
             Recognized text
         """
         try:
-            # Convert numpy array to AudioData
+            # Convert float32 audio to 16-bit PCM format
+            # First, ensure audio is in [-1, 1] range
+            audio_normalized = np.clip(audio_segment, -1.0, 1.0)
+            
+            # Convert to 16-bit integers
+            audio_int16 = (audio_normalized * 32767).astype(np.int16)
+            
+            # Convert to bytes
+            audio_bytes = audio_int16.tobytes()
+            
+            # Create AudioData object
             audio_data = sr.AudioData(
-                audio_segment.tobytes(),
+                audio_bytes,
                 sample_rate,
-                2  # 16-bit samples
+                2  # 16-bit samples (2 bytes per sample)
             )
             
             # Recognize speech
